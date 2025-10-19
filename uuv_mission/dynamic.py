@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from .terrain import generate_reference_and_limits
+from terrain import generate_reference_and_limits
 
 class Submarine:
     def __init__(self):
@@ -24,7 +24,7 @@ class Submarine:
         self.pos_x += self.vel_x * self.dt
         self.pos_y += self.vel_y * self.dt
 
-        force_y = -self.drag * self.vel_y + self.actuator_gain * (action + disturbance)
+        force_y = -self.drag * self.vel_y + self.actuator_gain * (action + disturbance) # action and disturbance not defined
         acc_y = force_y / self.mass
         self.vel_y += acc_y * self.dt
 
@@ -101,7 +101,7 @@ class ClosedLoop:
         for t in range(T):
             positions[t] = self.plant.get_position()
             observation_t = self.plant.get_depth()
-            # Call your controller here
+            actions[t] = self.controller.get_action(observation_t, mission.reference[t])
             self.plant.transition(actions[t], disturbances[t])
 
         return Trajectory(positions)
